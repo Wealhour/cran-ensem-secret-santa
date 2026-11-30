@@ -18,7 +18,7 @@ let accountMode = "signin";
 let status;
 let loadError;
 let working = false;
-let signInReady = false;
+let signInState = appsScriptUrl ? "loading" : "preview";
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -141,7 +141,11 @@ function renderAuth() {
       return "Verification email sent. Check your inbox.";
     }
     if (mode === "reset") {
-      await sdk.sendPasswordResetEmail(auth, email);
+      try {
+        await sdk.sendPasswordResetEmail(auth, email);
+      } catch (error) {
+        if (error.code !== "auth/user-not-found") throw error;
+      }
       return "If this address has an account, a reset email will arrive shortly.";
     }
     await sdk.signInWithEmailAndPassword(auth, email, password);
@@ -251,6 +255,7 @@ function renderDashboard() {
       button("Join exchange", null, "primary")));
   } else {
     content.append(node("p", "Sign-ups are currently closed."));
+    if (!status.drawClosed) content.append(button("Refresh status", () => perform(refresh)));
   }
 }
 
@@ -271,9 +276,14 @@ function render() {
   if (account.hidden) return;
   content.replaceChildren();
   description.textContent = "";
-  if (!signInReady) {
+  if (signInState === "preview") {
     title.textContent = "Exchange preview";
     description.textContent = "Sign-in and automatic assignment emails will be available when setup is complete.";
+  } else if (signInState === "loading") {
+    title.textContent = "Loading sign-in…";
+  } else if (signInState === "failed") {
+    title.textContent = "Sign-in is temporarily unavailable";
+    description.textContent = "Reload this page to try again.";
   } else if (!user) {
     renderAuth();
   } else if (!user.emailVerified) {
@@ -310,8 +320,8 @@ async function hostingConfig() {
 async function start() {
   if (!appsScriptUrl) return;
   const config = firebaseConfig ?? await hostingConfig();
-  if (!config?.apiKey) return;
   try {
+    if (!config?.apiKey) throw new Error("Firebase configuration is missing.");
     const cdn = "https://www.gstatic.com/firebasejs/12.5.0/";
     const [appSdk, authSdk] = await Promise.all([
       import(cdn + "firebase-app.js"), import(cdn + "firebase-auth.js")
@@ -320,7 +330,7 @@ async function start() {
     const app = appSdk.initializeApp(config);
     auth = sdk.getAuth(app);
     sdk.onAuthStateChanged(auth, currentUser => {
-      signInReady = true;
+      signInState = "ready";
       user = currentUser;
       status = null;
       loadError = null;
@@ -329,9 +339,8 @@ async function start() {
       if (user?.emailVerified) refresh();
     });
   } catch {
-    account.hidden = false;
+    signInState = "failed";
     render();
-    say("The sign-in service could not load. Reload this page to try again.", true);
   }
 }
 
