@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f27">
+  <meta name="description" content="The CRAN × ENSEM Secret Santa gift exchange.">
+  <title>Secret Santa · CRAN × ENSEM</title>
+  <link rel="icon" href="./cran-logo.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="CRAN ENSEM Secret Santa home">
+        <img src="./cran-logo.png" alt="CRAN" width="98" height="40">
+        <span class="brand-divider"></span><span>ENSEM</span>
+      </a>
+      <button id="header-action" class="button outline" type="button">Sign in</button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">CRAN LAB · ENSEM CAMPUS</p>
+        <h1 id="title">Secret <em>Santa</em></h1>
+        <p class="intro">A little holiday fun for the lab. Join the exchange and get your recipient in an automatic email. Keep it a surprise until gift day.</p>
+        <button class="button primary" id="hero-action" type="button">Join the exchange</button>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit outer"></div><div class="orbit inner"></div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        <span class="spark spark-c">✦</span><span class="spark spark-d">✧</span>
+        <div class="gift"><i class="bow"></i><i class="box"></i><i class="lid"></i><i class="ribbon"></i></div>
+      </div>
+    </section>
+    <div class="grid">
+      <section class="card" aria-labelledby="exchange-title">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">❄</span><h2 id="exchange-title">The exchange</h2></div>
+        <dl>
+          <div><dt>Gift exchange</dt><dd id="exchange-date">Sign in for details</dd></div>
+          <div><dt>Maximum gift price</dt><dd>€20</dd></div>
+          <div><dt>Assignment email</dt><dd id="notification-date">At least 14 days before</dd></div>
+        </dl>
+      </section>
+      <section class="card algorithm" aria-labelledby="draw-title">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">✧</span><h2 id="draw-title">How the draw works</h2></div>
+        <ul>
+          <li>Everyone gives one gift and receives one gift.</li>
+          <li>No one draws their own name.</li>
+          <li>If you draw someone, they can’t draw you.</li>
+        </ul>
+        <p>We shuffle the names until all three rules are met.</p>
+        <p><a href="https://people.cs.umass.edu/~phaas/CS590M/handouts/Fisher-Yates-proof.pdf">Fisher–Yates shuffle proof (PDF)</a></p>
+      </section>
+    </div>
+    <section class="card account" id="account" aria-labelledby="account-title" hidden>
+      <h2 id="account-title" tabindex="-1">Your account</h2>
+      <p id="account-description"></p>
+      <div id="account-content"></div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="wrap"><span>CRAN × ENSEM</span><span aria-hidden="true">✦</span></footer>
+</body>
+</html>
