@@ -8,8 +8,6 @@ const content = byId("account-content");
 const feedback = byId("feedback");
 const headerAction = byId("header-action");
 const heroAction = byId("hero-action");
-const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
-const parisFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Europe/Paris" });
 
 let auth;
 let sdk;
@@ -260,21 +258,6 @@ function renderDashboard() {
 }
 
 function render() {
-  byId("exchange-date").textContent = status?.date ?
-    dateFormat.format(new Date(status.date + "T00:00:00Z")) + (status.time ? " · " + status.time + " (Paris time)" : "") :
-    status ? "Date to be announced" : "Sign in for details";
-  byId("venue-row").hidden = !status?.location;
-  byId("exchange-venue").textContent = status?.location ?? "";
-  byId("reminder-date").textContent = status?.reminderAt ?
-    parisFormat.format(status.reminderAt) : "One week before";
-  let notification = "At least 14 days before";
-  if (status?.drawn) notification = "Assignments ready in your account";
-  else if (status?.drawClosed) notification = "Awaiting a new exchange date";
-  else if (status?.drawAt) {
-    notification = Date.now() < status.drawAt ?
-      "Planned for " + parisFormat.format(status.drawAt) : "Waiting for the draw";
-  }
-  byId("notification-date").textContent = notification;
   headerAction.textContent = user ? "Sign out" : "Sign in";
   heroAction.textContent = user ? "View your exchange" : "Join the exchange";
   if (account.hidden) return;
