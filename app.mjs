@@ -114,7 +114,7 @@ function renderAuth() {
   const mode = accountMode;
   title.textContent = { signin: "Sign in", join: "Create an account", reset: "Reset your password" }[mode];
   description.textContent = mode === "join" ?
-    "Create an account with the email address where you want your assignment. Verify that address, then enter the lab’s invite code to join." : "";
+    "Create an account with the email address where you want your assignment. Verify that address, then enter your name to join." : "";
   const fields = [field("Email address", "email", "email", { autocomplete: "email", maxLength: 254 })];
   if (mode !== "reset") {
     fields.push(field("Password", "password", "password", {
@@ -253,7 +253,6 @@ function renderDashboard() {
   } else if (status.canJoin) {
     content.append(form(values => change("join", values, "You joined the exchange."),
       field("Full name", "name", "text", { autocomplete: "name", maxLength: 80 }),
-      field("Invite code", "code", "text", { autocapitalize: "characters", autocomplete: "off", maxLength: 40 }),
       wishField(),
       button("Join exchange", null, "primary")));
   } else {
