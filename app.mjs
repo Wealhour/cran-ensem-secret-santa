@@ -8,6 +8,7 @@ const content = byId("account-content");
 const feedback = byId("feedback");
 const headerAction = byId("header-action");
 const heroAction = byId("hero-action");
+const revealDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "full", timeZone: "Europe/Paris" });
 
 let auth;
 let sdk;
@@ -230,9 +231,13 @@ function renderDashboard() {
   } else if (status.drawn) {
     content.append(node("p", "The draw is complete and sign-ups are closed."));
   } else if (status.joined) {
-    content.append(node("p", status.drawClosed ?
-      "You’re in. The draw can run once a new exchange date is set." :
-      "You’re in. You’ll receive an email after the draw and can also sign in to see your recipient."));
+    let update = "You’re in. You’ll get your assignment by email after the draw.";
+    if (status.drawAt && status.drawAt > Date.now()) {
+      update = "You’re in. You’ll get your assignment by email on " + revealDate.format(status.drawAt) + ".";
+    }
+    if (status.drawClosed) update = "You’re in. The draw can run once a new exchange date is set.";
+    content.append(node("p", update));
+    content.append(node("p", "After the draw, sign in here to see who you’re giving to."));
     const actions = node("div", "", "actions");
     actions.append(button("Refresh status", () => perform(refresh)));
     if (status.canJoin) {
