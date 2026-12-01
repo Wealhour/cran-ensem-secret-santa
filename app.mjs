@@ -261,8 +261,12 @@ function renderDashboard() {
 
 function render() {
   byId("exchange-date").textContent = status?.date ?
-    dateFormat.format(new Date(status.date + "T00:00:00Z")) :
+    dateFormat.format(new Date(status.date + "T00:00:00Z")) + (status.time ? " · " + status.time + " (Paris time)" : "") :
     status ? "Date to be announced" : "Sign in for details";
+  byId("venue-row").hidden = !status?.location;
+  byId("exchange-venue").textContent = status?.location ?? "";
+  byId("reminder-date").textContent = status?.reminderAt ?
+    parisFormat.format(status.reminderAt) : "One week before";
   let notification = "At least 14 days before";
   if (status?.drawn) notification = "Assignments ready in your account";
   else if (status?.drawClosed) notification = "Awaiting a new exchange date";
